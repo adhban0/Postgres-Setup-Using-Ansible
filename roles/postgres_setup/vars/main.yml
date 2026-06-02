@@ -1,0 +1,5 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for postgres_setup
+source_pg_hba: pg_hba.conf
+source_postgresql: postgresql.conf

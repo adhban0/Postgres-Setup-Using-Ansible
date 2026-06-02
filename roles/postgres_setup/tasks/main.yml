@@ -1,0 +1,19 @@
+---
+- name: Install Postgres
+  apt: name=postgresql state=present
+
+- name: Start and enable Postgresql
+  service: name=postgresql state=started enabled=true
+
+- import_tasks: ./creating_db_and_user.yml
+
+- name: Copy Configurations
+  copy:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+  with_items:
+    - src: "{{ source_pg_hba }}"
+      dest: /etc/postgresql/16/main/pg_hba.conf
+    - src: "{{ source_postgresql }}"
+      dest: /etc/postgresql/16/main/postgresql.conf
+  notify: restart_postgres
