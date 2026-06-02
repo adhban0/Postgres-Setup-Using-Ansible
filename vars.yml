@@ -1,0 +1,2 @@
+source_pg_hba: ./pg_hba.conf
+source_postgresql: ./postgresql.conf

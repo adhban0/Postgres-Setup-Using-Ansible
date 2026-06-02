@@ -1,0 +1,13 @@
+---
+- name: Create hggzk user
+  community.postgresql.postgresql_user:
+    name: "{{ user_name }}"
+    password: "{{ user_password }}"
+    encrypted: true
+  become_user: postgres
+
+- name: Create hggzk db
+  community.postgresql.postgresql_db:
+    name: "{{ db_name }}"
+    owner: "{{ user_name }}"
+  become_user: postgres
