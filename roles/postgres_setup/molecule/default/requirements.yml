@@ -1,6 +1,6 @@
 ---
 roles:
-  - src: git@github.com:webofmars/ansible-dummy.git
+  - src: https://github.com/webofmars/ansible-dummy.git
     scm: git
     version: master
     name: ansible-dummy
