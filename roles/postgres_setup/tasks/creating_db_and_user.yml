@@ -5,9 +5,11 @@
     password: "{{ user_password }}"
     encrypted: true
   become_user: postgres
+  become: true
 
 - name: Create hggzk db
   community.postgresql.postgresql_db:
     name: "{{ db_name }}"
     owner: "{{ user_name }}"
   become_user: postgres
+  become: true

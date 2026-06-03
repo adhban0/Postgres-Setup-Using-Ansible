@@ -1,10 +1,32 @@
 ---
-# Purpose: assert that the instance really ended up in the expected state.
-# Molecule calls this playbook with `molecule verify`.
 - name: Verify
   hosts: instance
-  gather_facts: false # Quicker, if you do not need facts
+  gather_facts: false
+  vars_files:
+    - ../../defaults/main.yml
   tasks:
-    - name: Assert something
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Verify postgresql is active
       ansible.builtin.assert:
-        that: true
+        that:
+          - "'postgresql@16-main.service' in ansible_facts.services"
+          - ansible_facts.services['postgresql@16-main.service'].state == "running"
+        fail_msg: "postgresql is not running"
+        success_msg: "postgresql is running"
+
+    - name: Run a query as the database user
+      community.postgresql.postgresql_query:
+        login_host: 127.0.0.1
+        login_user: "{{ user_name }}"
+        login_password: "{{ user_password }}"
+        login_db: "{{ db_name }}"
+        query: SELECT current_user AS current_user, current_database() AS current_database
+      register: postgres_query_result
+
+    - name: Assert the query ran with the expected user and database
+      ansible.builtin.assert:
+        that:
+          - postgres_query_result.query_result[0].current_user == user_name
+          - postgres_query_result.query_result[0].current_database == db_name
